@@ -12,12 +12,12 @@ const dateTime = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle:
 
 export default async function AdminOverviewPage() {
   const [ctx, settings] = await Promise.all([getAdminContext(), getSiteSettings()])
-  const { landing, tools, themes, announcement } = settings
+  const { landing, tools, templates, announcement } = settings
 
   const areas = [
     { href: "/admin/landing", icon: LayoutTemplate, title: "Landing page", detail: `${landing.sections.filter((s) => s.visible).length} visible sections, ${landing.custom.length} custom, ${landing.faqs.length} FAQs, ${landing.plans.length} plans` },
     { href: "/admin/tools", icon: SlidersHorizontal, title: "Tools & navigation", detail: `${disabledHrefs(tools).length} turned off` },
-    { href: "/admin/themes", icon: Palette, title: "Portfolio themes", detail: `${themes.filter((t) => !t.hidden).length} visible of ${themes.length}` },
+    { href: "/admin/templates", icon: Palette, title: "Portfolio templates", detail: `${templates.filter((t) => !t.hidden).length} visible of ${templates.length}` },
     { href: "/admin/announcement", icon: Megaphone, title: "Announcement", detail: announcement.enabled ? "Showing" : "Off" },
     { href: "/admin/users", icon: Users, title: "Users", detail: ctx?.mode === "supabase" ? "Roles, plans, suspension" : "Needs Supabase" },
   ]

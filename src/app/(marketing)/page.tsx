@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react"
+import NextImage from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -30,7 +31,8 @@ import { Accent, Blob, Chip, Eyebrow, h2, landingCard, lead, pillClass, withAcce
 import { ServiceDirectionDemo } from "@/components/marketing/service-direction-demo"
 import { SiteHeader } from "@/components/marketing/site-header"
 import { disabledHrefs } from "@/lib/nav"
-import type { CustomSection, LandingSettings, ThemeSetting } from "@/lib/site/schema"
+import type { CustomSection, LandingSettings, TemplateSetting } from "@/lib/site/schema"
+import { getTemplate } from "@/lib/portfolio/templates"
 import { getSiteSettings } from "@/lib/site/store"
 import { cn } from "@/lib/utils"
 
@@ -48,7 +50,7 @@ function Section({ id, className, children }: { id?: string; className?: string;
 // Section order, visibility and most copy come from the super admin's
 // site settings (cached; refreshed when an admin saves).
 export default async function LandingPage() {
-  const { landing, themes, tools, announcement } = await getSiteSettings()
+  const { landing, templates, tools, announcement } = await getSiteSettings()
   const off = disabledHrefs(tools)
   const builtIn: Record<string, () => ReactNode> = {
     hero: () => <Hero hero={landing.hero} />,
@@ -56,7 +58,7 @@ export default async function LandingPage() {
     discovery: () => <DiscoveryShowcase />,
     creator: () => <CreatorShowcase />,
     optimizer: () => <OptimizerShowcase />,
-    portfolio: () => <PortfolioShowcase themes={themes} />,
+    portfolio: () => <PortfolioShowcase templates={templates} />,
     tools: () => <Tools disabled={off} />,
     how: () => <HowItWorks />,
     pricing: () => <Pricing plans={landing.plans} note={landing.pricingNote} />,
@@ -186,7 +188,7 @@ const journeys = [
   { n: "01", icon: Compass, title: "Discover a service", body: "Enter your skills and experience and get service directions you can realistically offer, with the buyer problem each one solves.", href: "/discover", tone: "light" },
   { n: "02", icon: Wand2, title: "Create a gig", body: "Turn expertise into an offer buyers understand: titles, description, packages, tags and FAQs, structured and ready to review.", href: "/gigs/new", tone: "lime" },
   { n: "03", icon: TrendingUp, title: "Optimize an existing gig", body: "Paste your current gig and get a prioritized review: what’s working, what’s unclear, and what to change first.", href: "/optimize", tone: "light" },
-  { n: "04", icon: LayoutTemplate, title: "Build a portfolio website", body: "Six designed themes, a guided setup, and a visual editor. Your work deserves more than a profile link.", href: "/portfolio/themes", tone: "dark" },
+  { n: "04", icon: LayoutTemplate, title: "Build a portfolio website", body: "Nine designed templates, a guided setup, and a visual editor. Your work deserves more than a profile link.", href: "/portfolio/themes", tone: "dark" },
 ] as const
 
 const journeyTone = {
@@ -425,7 +427,8 @@ function OptimizerShowcase() {
 // Portfolio builder
 // ---------------------------------------------------------------------------
 
-function PortfolioShowcase({ themes }: { themes: ThemeSetting[] }) {
+function PortfolioShowcase({ templates }: { templates: TemplateSetting[] }) {
+  const shown = templates.filter((t) => !t.hidden).slice(0, 6).map((t) => ({ ...getTemplate(t.id), name: t.name }))
   return (
     <Section id="portfolio" className="overflow-hidden bg-white">
       <div aria-hidden className="absolute inset-x-0 top-0 h-[420px] bg-dots mask-[linear-gradient(#000,transparent)]" />
@@ -439,29 +442,15 @@ function PortfolioShowcase({ themes }: { themes: ThemeSetting[] }) {
       </div>
       <div className={cn(wrap, "mt-[60px]")}>
         <div className="grid gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
-          {themes.filter((t) => !t.hidden).map((theme) => (
-            <Link key={theme.id} href="/portfolio/themes" className={cn(landingCard, "group overflow-hidden rounded-[22px] transition-colors hover:border-brand-700/40")}>
-              {/* Theme colours are user/admin data, so they're applied inline. */}
-              <div aria-hidden className="px-[22px] pt-[22px]" style={{ background: theme.bg }}>
-                <div className="rounded-t-xl p-3.5 shadow-[0_-4px_20px_-10px_oklch(0_0_0/0.15)]" style={{ background: theme.paper, color: theme.ink }}>
-                  <div className="flex justify-between text-[9px] font-bold">
-                    <span>PORTFOLIO.</span>
-                    <span className="opacity-60">About · Work · Contact</span>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <div>
-                      <div className="text-[17px] leading-[1.1] font-bold tracking-[-0.02em]">Building ideas<br />into reality.</div>
-                      <div className="mt-1 text-[9px] opacity-60">{theme.role}</div>
-                      <div className="mt-2.5 h-1.5 w-[50px] rounded" style={{ background: theme.accent }} />
-                    </div>
-                    <div className="size-16 rounded-xl" style={{ background: `linear-gradient(135deg, ${theme.accent}, color-mix(in oklab, ${theme.accent} 35%, white))` }} />
-                  </div>
-                </div>
+          {shown.map((t) => (
+            <Link key={t.id} href={`/site/demo/${t.id}`} className={cn(landingCard, "group overflow-hidden rounded-[22px] transition-colors hover:border-brand-700/40")}>
+              <div className="overflow-hidden border-b border-ink-200 bg-ink-100">
+                <NextImage src={t.preview} alt={`${t.name} template preview`} width={960} height={600} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[8/5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
               </div>
               <div className="flex items-center justify-between px-[22px] py-[18px] text-left">
                 <div>
-                  <div className="font-semibold">{theme.name}</div>
-                  <div className="mt-0.5 text-[13px] text-ink-soft">{theme.type}</div>
+                  <div className="font-semibold">{t.name}</div>
+                  <div className="mt-0.5 text-[13px] text-ink-soft">{t.category}</div>
                 </div>
                 <span className="inline-flex size-9 items-center justify-center rounded-full border border-ink-200 transition-colors group-hover:border-evergreen group-hover:bg-evergreen group-hover:text-white">
                   <ArrowUpRight className="size-4" aria-hidden />
@@ -472,7 +461,7 @@ function PortfolioShowcase({ themes }: { themes: ThemeSetting[] }) {
         </div>
         <div className="mt-11 flex flex-wrap justify-center gap-3">
           <Link href="/portfolio/new" className={pillClass("brand")}>Create your portfolio</Link>
-          <Link href="/portfolio/themes" className={pillClass("ghost")}>Explore themes</Link>
+          <Link href="/portfolio/themes" className={pillClass("ghost")}>Explore all templates</Link>
         </div>
       </div>
     </Section>

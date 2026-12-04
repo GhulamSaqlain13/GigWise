@@ -1,34 +1,30 @@
 "use client"
 
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { ArrowRight, Pencil, Plus, Sparkles, Trash2 } from "lucide-react"
+import { ArrowRight, Eye, Pencil, Plus, Sparkles, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { ConfirmDialog } from "@/components/app/confirm-dialog"
-import { usePortfolio } from "@/components/portfolio/portfolio-provider"
 import { StudioHeader, StudioSection } from "@/components/portfolio/studio-header"
-import { ThemeCard } from "@/components/portfolio/theme-card"
+import { TemplateCard, TemplateThumb } from "@/components/portfolio/template-gallery"
+import { useTemplates } from "@/components/portfolio/templates-context"
+import { usePortfolios } from "@/components/portfolio/use-portfolios"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { useThemes } from "@/components/portfolio/themes-context"
 import type { Portfolio } from "@/lib/portfolio/types"
 import { cn } from "@/lib/utils"
 
-const numberWords = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
-
 export default function PortfolioHomePage() {
-  const router = useRouter()
-  const { saved, load, remove } = usePortfolio()
-  const { themes, getTheme } = useThemes()
+  const { portfolios, remove } = usePortfolios()
+  const { templates, getTemplate } = useTemplates()
   const [pendingDelete, setPendingDelete] = useState<Portfolio | null>(null)
-  const count = numberWords[themes.length] ?? String(themes.length)
+  const pendingName = pendingDelete?.content.profile.name || "Untitled portfolio"
 
   return (
     <>
       <StudioHeader
         eyebrow="Your creative space"
         title="Portfolio websites, made effortless."
-        description="Build a professional home for your work. Choose a theme, customize every detail, and prepare your portfolio for publishing."
+        description="Pick a template, add your work, and see a real website take shape. Every template works for any profession."
       />
 
       <IntroCard />
@@ -36,34 +32,32 @@ export default function PortfolioHomePage() {
       <StudioSection
         id="your-portfolios"
         title="Your portfolios"
-        description="Manage your saved portfolio projects."
+        description="Saved in this browser until accounts sync is connected."
         action={<Link href="/portfolio/new" className={buttonVariants({ variant: "outline", size: "sm" })}><Plus data-icon="inline-start" /> New portfolio</Link>}
       >
-        {saved.length === 0 ? (
+        {portfolios.length === 0 ? (
           <div className="flex flex-col items-center rounded-[20px] border border-dashed border-border-strong bg-card px-6 py-10 text-center">
             <h3 className="text-base font-bold">No portfolios yet</h3>
-            <p className="mt-1.5 max-w-sm text-sm text-ink-soft">Create your first portfolio with one of the curated themes.</p>
+            <p className="mt-1.5 max-w-sm text-sm text-ink-soft">Choose a template and add a few details. You can change everything later.</p>
             <Link href="/portfolio/new" className={cn(buttonVariants({ variant: "pine" }), "mt-5")}>Create portfolio</Link>
           </div>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {saved.map((p) => {
-              const theme = getTheme(p.theme)
+            {portfolios.map((p) => {
+              const template = getTemplate(p.design.template)
+              const name = p.content.profile.name || "Untitled portfolio"
               return (
-                <li key={p.id} className="relative overflow-hidden rounded-[20px] border bg-card p-5">
-                  <span aria-hidden className="absolute -top-8 -right-8 size-24 rounded-full opacity-25" style={{ background: p.accent }} />
-                  <span className={cn("relative inline-block rounded-full px-2.5 py-1 text-[11px] font-bold", p.published ? "bg-lime/50 text-pine" : "bg-brand-50 text-brand-700")}>
-                    {p.published ? "Preview ready" : "Draft"}
-                  </span>
-                  <h3 className="relative mt-3 truncate text-base font-extrabold">{p.name}</h3>
-                  <p className="relative mt-1 truncate text-xs text-ink-soft">{p.role} · {theme.name}</p>
-                  <div className="relative mt-4 flex gap-2">
-                    <Button size="sm" variant="pine" onClick={() => { load(p); router.push("/portfolio/editor") }}>
-                      <Pencil data-icon="inline-start" /> Edit website
-                    </Button>
-                    <Button size="sm" variant="outline" aria-label={`Delete ${p.name}`} onClick={() => setPendingDelete(p)}>
-                      <Trash2 data-icon="inline-start" /> Delete
-                    </Button>
+                <li key={p.id} className="group overflow-hidden rounded-[20px] border bg-card">
+                  <Link href={`/editor/${p.id}`} aria-label={`Edit ${name}`} className="block border-b"><TemplateThumb template={template} /></Link>
+                  <div className="p-4">
+                    <span className="inline-block rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700">Draft</span>
+                    <h3 className="mt-2.5 truncate text-base font-extrabold">{name}</h3>
+                    <p className="mt-0.5 truncate text-xs text-ink-soft">{p.content.profile.headline || "No headline yet"} · {template.name}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <Link href={`/editor/${p.id}`} className={buttonVariants({ size: "sm", variant: "pine" })}><Pencil data-icon="inline-start" /> Edit</Link>
+                      <Link href={`/site/draft/${p.id}`} target="_blank" className={buttonVariants({ size: "sm", variant: "outline" })}><Eye data-icon="inline-start" /> Preview</Link>
+                      <Button size="sm" variant="outline" aria-label={`Delete ${name}`} onClick={() => setPendingDelete(p)}><Trash2 data-icon="inline-start" /> Delete</Button>
+                    </div>
                   </div>
                 </li>
               )
@@ -75,15 +69,15 @@ export default function PortfolioHomePage() {
       <StudioSection
         id="starting-point"
         title="Find your perfect starting point"
-        description={`${count} curated ${themes.length === 1 ? "theme" : "themes"} designed for different freelance careers.`}
+        description="Browse by profession or by design style."
         action={
           <Link href="/portfolio/themes" className="inline-flex items-center gap-1 text-[13px] font-bold text-evergreen hover:text-pine">
-            View all themes <ArrowRight className="size-4" aria-hidden />
+            View all templates <ArrowRight className="size-4" aria-hidden />
           </Link>
         }
       >
         <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
-          {themes.slice(0, 3).map((t) => <ThemeCard key={t.id} theme={t} />)}
+          {templates.slice(0, 3).map((t) => <TemplateCard key={t.id} template={t} />)}
         </div>
       </StudioSection>
 
@@ -91,7 +85,7 @@ export default function PortfolioHomePage() {
         open={pendingDelete !== null}
         onOpenChange={(open) => !open && setPendingDelete(null)}
         title="Delete this portfolio?"
-        description={`“${pendingDelete?.name ?? ""}” will be removed from this browser. This can't be undone.`}
+        description={`“${pendingName}” will be removed from this browser. This can't be undone.`}
         confirmLabel="Delete portfolio"
         onConfirm={() => {
           if (!pendingDelete) return
@@ -112,13 +106,13 @@ function IntroCard() {
           Your work deserves a <span className="font-serif font-normal text-brand-600 italic">beautiful website.</span>
         </h2>
         <p className="mt-2.5 max-w-md text-sm leading-relaxed text-ink-soft">
-          No coding. No complex setup. Start from a curated theme and personalize it with your own content in minutes.
+          No coding. No complex setup. Start from a designed template and personalize it with your own content in minutes.
         </p>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link href="/portfolio/new" className={buttonVariants({ variant: "pine" })}>
             <Sparkles data-icon="inline-start" /> Create portfolio <ArrowRight data-icon="inline-end" />
           </Link>
-          <Link href="/portfolio/themes" className={buttonVariants({ variant: "outline" })}>Explore themes</Link>
+          <Link href="/portfolio/themes" className={buttonVariants({ variant: "outline" })}>Explore templates</Link>
         </div>
       </div>
       {/* Mini website sketch, from the Portfolio Studio ref. */}

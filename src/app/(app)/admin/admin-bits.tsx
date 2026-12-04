@@ -15,7 +15,7 @@ const tabs = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/landing", label: "Landing page" },
   { href: "/admin/tools", label: "Tools & navigation" },
-  { href: "/admin/themes", label: "Portfolio themes" },
+  { href: "/admin/templates", label: "Portfolio templates" },
   { href: "/admin/announcement", label: "Announcement" },
   { href: "/admin/users", label: "Users" },
 ]

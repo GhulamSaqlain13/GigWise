@@ -5,7 +5,7 @@ import { Sidebar } from "@/components/app/sidebar"
 import { Topbar } from "@/components/app/topbar"
 import { Avatar, UserMenu } from "@/components/app/user-menu"
 import { landingFontVars } from "@/components/marketing/fonts"
-import { ThemesProvider } from "@/components/portfolio/themes-context"
+import { TemplatesProvider } from "@/components/portfolio/templates-context"
 import { getSiteSettings } from "@/lib/site/store"
 
 // Signed-in workspace shell. Auth gating happens in src/proxy.ts; the shell is
@@ -19,7 +19,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   )
   return (
     <NavProvider tools={settings.tools}>
-      <ThemesProvider themes={settings.themes}>
+      <TemplatesProvider settings={settings.templates}>
         <div className={`${landingFontVars} flex min-h-dvh bg-sage font-display text-foreground`}>
           <Sidebar footer={user} />
           <div className="flex min-w-0 flex-1 flex-col">
@@ -34,7 +34,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             </main>
           </div>
         </div>
-      </ThemesProvider>
+      </TemplatesProvider>
     </NavProvider>
   )
 }

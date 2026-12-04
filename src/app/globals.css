@@ -255,6 +255,42 @@
   background-size: 22px 22px;
 }
 
+/* Portfolio sites (components/portfolio/site). Colours and fonts come from the
+   --pf-* variables set by <PortfolioSite>; fs-N = N px scaled by the user's text size. */
+@utility fs-* {
+  font-size: calc(--value(number) * 0.0625rem * var(--pf-scale, 1));
+  font-size: calc(--value([*]) * var(--pf-scale, 1));
+}
+@utility pf-heading {
+  font-family: var(--pf-heading);
+}
+@utility pf-body {
+  font-family: var(--pf-body);
+}
+@utility pf-mono {
+  font-family: var(--font-pf-mono), ui-monospace, monospace;
+}
+@utility pf-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Portfolio image treatment (Design → Image style). */
+[data-images="muted"] img {
+  filter: saturate(0.7) contrast(0.96);
+}
+[data-images="mono"] img {
+  filter: grayscale(1);
+}
+
+@keyframes pf-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animate-pf-marquee {
+  animation: pf-marquee 38s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
