@@ -521,12 +521,21 @@ function Tools({ disabled }: { disabled: string[] }) {
     <Section id="tools" className="overflow-hidden bg-forest text-white">
       <div aria-hidden className="absolute inset-0 bg-dots-light" />
       <Blob className="-top-40 -right-44 size-[560px] bg-brand-700 opacity-55 blur-[140px]" />
-      <svg aria-hidden viewBox="0 0 300 300" className="absolute top-[90px] right-[6%] hidden size-[260px] md:block">
-        <circle cx="150" cy="150" r="140" fill="none" className="stroke-lime" strokeOpacity=".25" strokeDasharray="2 8" />
-        <circle cx="150" cy="150" r="96" fill="none" stroke="white" strokeOpacity=".12" />
-        <circle cx="150" cy="10" r="6" className="fill-lime" />
-        <circle cx="246" cy="150" r="4" fill="white" fillOpacity=".6" />
-      </svg>
+      {/* Orbit rings + animated dots */}
+      <div aria-hidden className="absolute top-[90px] right-[6%] hidden size-[260px] md:block">
+        <svg viewBox="0 0 260 260" className="absolute inset-0 size-full">
+          <circle cx="130" cy="130" r="120" fill="none" className="stroke-lime" strokeOpacity=".25" strokeDasharray="2 8" />
+          <circle cx="130" cy="130" r="80" fill="none" stroke="white" strokeOpacity=".12" />
+        </svg>
+        {/* Orbiting lime dot on outer ring */}
+        <div className="absolute top-1/2 left-1/2 animate-[orbit_15s_linear_infinite]" style={{ ["--orbit-radius" as string]: "120px" }}>
+          <div className="size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime shadow-[0_0_12px_3px_rgba(196,249,78,0.5)]" />
+        </div>
+        {/* Orbiting white dot on inner ring */}
+        <div className="absolute top-1/2 left-1/2 animate-[orbit-reverse_12s_linear_infinite]" style={{ ["--orbit-radius" as string]: "80px" }}>
+          <div className="size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70" />
+        </div>
+      </div>
       <div className={wrap}>
         <Eyebrow tone="lime">The full toolkit</Eyebrow>
         <h2 className={cn(h2, "mt-[18px] max-w-[720px]")}>
@@ -811,15 +820,36 @@ function ClosingCta() {
         <div className="relative overflow-hidden rounded-[36px] bg-forest px-6 py-20 text-center text-white md:px-8 md:py-24">
           <div aria-hidden className="absolute inset-0 bg-dots-light" />
           <Blob className="top-[40%] left-1/2 size-[500px] -translate-x-1/2 bg-brand-700 opacity-90 blur-[120px]" />
+          {/* Orbit circles - static rings */}
           <svg aria-hidden viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
-            <circle cx="600" cy="250" r="230" fill="none" className="stroke-lime" strokeOpacity=".22" strokeDasharray="3 9" />
-            <circle cx="600" cy="250" r="330" fill="none" stroke="white" strokeOpacity=".08" />
-            <circle cx="600" cy="250" r="440" fill="none" stroke="white" strokeOpacity=".06" strokeDasharray="2 10" />
-            <circle cx="370" cy="250" r="7" className="fill-lime" />
-            <circle cx="900" cy="140" r="5" fill="white" fillOpacity=".7" />
-            <path d="M150 90l5 18 18 5-18 5-5 18-5-18-18-5 18-5z" className="fill-lime" />
-            <path d="M1040 360l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="white" fillOpacity=".8" />
+            <circle cx="600" cy="250" r="130" fill="none" stroke="white" strokeOpacity=".18" />
+            <circle cx="600" cy="250" r="230" fill="none" stroke="white" strokeOpacity=".10" />
           </svg>
+          {/* Animated orbiting dots */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            {/* Lime dot - orbits on inner ring */}
+            <div className="absolute top-1/2 left-1/2 animate-[orbit_12s_linear_infinite] [--orbit-radius:130px]">
+              <div className="size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime shadow-[0_0_16px_4px_rgba(196,249,78,0.5)]" />
+            </div>
+            {/* White dot - orbits on outer ring, opposite direction */}
+            <div className="absolute top-1/2 left-1/2 animate-[orbit-reverse_18s_linear_infinite] [--orbit-radius:230px]">
+              <div className="size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/80" />
+            </div>
+          </div>
+          {/* Floating stars */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            {/* Lime star - top left, floating */}
+            <svg viewBox="0 0 32 32" className="absolute top-[15%] left-[12%] size-7 animate-[float_5s_ease-in-out_infinite] text-lime md:size-9">
+              <path fill="currentColor" d="M16 0l3 13 13 3-13 3-3 13-3-13L0 16l13-3z" />
+            </svg>
+            {/* White star - bottom right, floating slower */}
+            <svg viewBox="0 0 32 32" className="absolute right-[10%] bottom-[18%] size-5 animate-[float_6s_ease-in-out_-2s_infinite] text-white/80 md:size-7">
+              <path fill="currentColor" d="M16 0l3 13 13 3-13 3-3 13-3-13L0 16l13-3z" />
+            </svg>
+            {/* Small floating dots */}
+            <div className="absolute top-[25%] right-[22%] size-2 animate-[twinkle_3s_ease-in-out_infinite] rounded-full bg-white/60" />
+            <div className="absolute bottom-[30%] left-[18%] size-1.5 animate-[twinkle_4s_ease-in-out_-1s_infinite] rounded-full bg-lime/70" />
+          </div>
           <div className="relative">
             <h2 className={cn(h2, "mx-auto max-w-[720px] md:text-[60px]")}>
               Build your next opportunity <Accent tone="lime">with confidence.</Accent>

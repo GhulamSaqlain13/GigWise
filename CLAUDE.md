@@ -77,6 +77,7 @@ src/lib/site/store.ts            getSiteSettings() ("use cache" + cacheTag) / wr
 src/lib/local-store.ts           demo persistence (localStorage) — to be replaced
 src/lib/tools/demo-logic.ts      prototype's rule/template logic (NOT AI)
 src/lib/tools/schemas.ts         Zod form schemas (reuse for API input)
+src/lib/theme.ts                 centralized design system: colors, typography, animations, patterns
 src/lib/portfolio/*              portfolio content model, Zod schema, template registry, palettes, demo content
 src/app/(marketing)/page.tsx     landing page  (/)
 src/app/(auth)/                  /login, /signup, server actions (signIn/signUp/signOut)
@@ -91,6 +92,7 @@ src/app/(builder)/editor/[id]   full-screen visual editor (components/portfolio/
 src/app/(app)/admin/…            super admin panel: overview+audit log, landing, tools, themes,
                                  announcement, users; actions.ts = all admin Server Actions
 src/components/app/*             shell + form-bits; nav-context.tsx (NavProvider, RouteGate)
+src/components/illustrations/*   decorative graphics: previews.tsx (empty states), orbit-animation.tsx
 src/components/portfolio/templates-context.tsx  useTemplates() (admin-managed template list)
 src/components/portfolio/{site,templates,blocks,builder,editor}/  engine, 9 templates, library sections, visual editor, field editors
 src/lib/portfolio/{blocks,editing}.ts  section registry + validation; pure editor operations
@@ -163,6 +165,11 @@ Conventions:
   highlight. Those tokens + `bg-dots`/`animate-float|marquee` are landing-only. Building blocks
   in `components/marketing/landing-ui.tsx`; hero mockup in `hero-stage.tsx`. Admin text uses
   `*word*` for the serif accent (`withAccent`) and `·` to split the hero note into checks.
+- **Decorative animations** (2026-12-04): orbit animations for landing hero + CTA sections.
+  Keyframes in `globals.css`: `orbit`, `orbit-reverse` (circular), `twinkle`, `pulse-glow`.
+  Hero stage (`hero-stage.tsx`) has orbiting dots + floating stars. CTA section (`ClosingCta`)
+  has same animations. Use `animate-[orbit_Xs_linear_infinite]` with `--orbit-radius` CSS var.
+  Dot patterns: `bg-dots` (brand-colored, 35% opacity, 1px crisp dots, 24px grid).
 - **Workspace shell + Overview** (2026-10-25) follow `Gigwise Dashboard Redesign.html` (user-supplied
   design export): `bg-sage` canvas, Plus Jakarta Sans for the whole shell (`font-display` on the layout
   root), 248px sidebar with the active item `bg-pine text-white` + lime icon, 72px topbar with 44px
@@ -230,6 +237,10 @@ Conventions:
   Spec flow (DevCraft → inline edit → FAQ preview → drag between Projects/Contact → edit FAQ → accent → reorder →
   mobile → save → StudioCanvas → publish) passes in Playwright. Supabase publish path + migration
   `20261027000000_portfolio_sites.sql` NOT tested against a real project.
+- ✅ 2026-12-04 Landing page animations: orbiting dots + floating stars in Hero stage and CTA
+  section. Dot pattern refined (crisper 1px dots at 35% opacity). Centralized theme file
+  (`src/lib/theme.ts`) documents all design tokens, colors, typography, animations, patterns.
+  Keyframes: `orbit`, `orbit-reverse`, `twinkle`, `pulse-glow`. Build/tsc clean.
 - ⚠️ All tools still use **demo logic + localStorage** (same as the prototype).
   Nothing is written to Supabase yet besides auth/profile.
 - ❌ No AI provider, no background jobs, no billing, no Sentry, no tests yet.

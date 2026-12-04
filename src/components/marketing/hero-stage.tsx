@@ -21,12 +21,30 @@ const reviewRows = [
 export function HeroStage() {
   return (
     <div aria-hidden className="relative mx-auto max-w-[1040px]">
-      {/* orbit rings */}
+      {/* orbit rings - static */}
       <svg viewBox="0 0 1200 600" className="pointer-events-none absolute -top-[90px] -left-[10%] hidden h-auto w-[120%] text-brand-700 md:block">
         <ellipse cx="600" cy="300" rx="580" ry="250" fill="none" stroke="currentColor" strokeOpacity=".14" strokeDasharray="4 8" />
         <ellipse cx="600" cy="300" rx="470" ry="190" fill="none" stroke="currentColor" strokeOpacity=".1" />
-        <circle cx="38" cy="250" r="6" fill="currentColor" fillOpacity=".5" />
-        <circle cx="1150" cy="190" r="5" fill="currentColor" fillOpacity=".4" />
+      </svg>
+
+      {/* orbiting dots - animated with transform */}
+      <div className="pointer-events-none absolute -top-[90px] -left-[10%] hidden w-[120%] md:block" style={{ height: "600px" }}>
+        {/* Lime dot on outer ellipse */}
+        <div className="absolute top-1/2 left-1/2 animate-[orbit_20s_linear_infinite]" style={{ ["--orbit-radius" as string]: "290px" }}>
+          <div className="size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime shadow-[0_0_14px_4px_rgba(196,249,78,0.5)]" />
+        </div>
+        {/* Brand dot on inner ellipse, reverse direction */}
+        <div className="absolute top-1/2 left-1/2 animate-[orbit-reverse_15s_linear_infinite]" style={{ ["--orbit-radius" as string]: "200px" }}>
+          <div className="size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-700/70" />
+        </div>
+      </div>
+
+      {/* floating stars */}
+      <svg viewBox="0 0 32 32" className="pointer-events-none absolute top-[20px] right-[5%] hidden size-6 animate-[twinkle_4s_ease-in-out_infinite] text-lime md:block">
+        <path fill="currentColor" d="M16 0l3 13 13 3-13 3-3 13-3-13L0 16l13-3z" />
+      </svg>
+      <svg viewBox="0 0 32 32" className="pointer-events-none absolute bottom-[80px] left-[8%] hidden size-5 animate-[twinkle_5s_ease-in-out_-2s_infinite] text-brand-700/60 md:block">
+        <path fill="currentColor" d="M16 0l3 13 13 3-13 3-3 13-3-13L0 16l13-3z" />
       </svg>
 
       {/* floating: service idea */}
