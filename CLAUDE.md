@@ -26,6 +26,7 @@ reply coach, Experiments, Profit calculator, Growth roadmap, Portfolio Studio
 | Visual system, IA, screen patterns | `docs/Fiverr_AI_UI_UX_Design_Guide.md` |
 | Per-screen inputs/outputs, tokens (authoritative for UI) | `docs/Gigwise_UI_UX_Functional_Specification.md` |
 | Original HTML prototype (converted → this app) | `docs/Gigwise_All_in_One_Landing_Dashboard_Portfolio.html` |
+| Portfolio templates: engine, styling rules, adding a template | `docs/portfolio-templates.md` |
 
 Where docs conflict: **Tech Stack doc wins for backend** (Supabase-only, no
 Prisma/Express/Redis), **for visuals the ref project wins** (see §6), then the UI spec.
@@ -76,18 +77,23 @@ src/lib/site/store.ts            getSiteSettings() ("use cache" + cacheTag) / wr
 src/lib/local-store.ts           demo persistence (localStorage) — to be replaced
 src/lib/tools/demo-logic.ts      prototype's rule/template logic (NOT AI)
 src/lib/tools/schemas.ts         Zod form schemas (reuse for API input)
-src/lib/portfolio/*              portfolio themes/types
+src/lib/portfolio/*              portfolio content model, Zod schema, template registry, palettes, demo content
 src/app/(marketing)/page.tsx     landing page  (/)
 src/app/(auth)/                  /login, /signup, server actions (signIn/signUp/signOut)
 src/app/auth/callback/route.ts   PKCE code exchange for email links / OAuth
 src/app/(app)/layout.tsx         workspace shell (sidebar, topbar, mobile nav)
 src/app/(app)/…                  /dashboard /discover /gigs/new /optimize /growth-plan
                                  /tools/{gig-doctor,thumbnails,competitors,buyer-coach,experiments,profitability}
-                                 /portfolio{,/themes,/new,/editor}  (PortfolioProvider in layout)
+                                 /portfolio{,/themes,/new,/editor?id=}  (template fonts in layout)
+src/app/(site)/site/{demo/<tpl>,draft/<id>,published/<id>}/[[...path]]  template demos / draft / local published
+src/app/(site)/p/[slug]/[[...path]]  published portfolios (Supabase portfolio_sites)
+src/app/(builder)/editor/[id]   full-screen visual editor (components/portfolio/builder)
 src/app/(app)/admin/…            super admin panel: overview+audit log, landing, tools, themes,
                                  announcement, users; actions.ts = all admin Server Actions
 src/components/app/*             shell + form-bits; nav-context.tsx (NavProvider, RouteGate)
-src/components/portfolio/themes-context.tsx   useThemes() (admin-managed theme list)
+src/components/portfolio/templates-context.tsx  useTemplates() (admin-managed template list)
+src/components/portfolio/{site,templates,blocks,builder,editor}/  engine, 9 templates, library sections, visual editor, field editors
+src/lib/portfolio/{blocks,editing}.ts  section registry + validation; pure editor operations
 supabase/migrations/             schema + RLS + storage bucket (tested)
 ```
 Conventions:
@@ -163,12 +169,22 @@ Conventions:
   search/Help, lime avatar, demo-mode "Sync your workspace" card in `UserMenu`. Overview = pine hero
   with serif accent, colour-coded quick actions (amber/brand/blue/violet tiles), activity, next steps,
   roadmap timeline, stats, portfolio promo. `pine`/`pine-soft` tokens in `globals.css`.
-- **Portfolio Studio** (2026-10-25) follows the Studio app embedded in
-  `Gigwise_Combined_Landing_and_Portfolio.html` (its landing half is superseded by the newer landing
-  ref). Pages use `StudioHeader` (eyebrow + title) / `StudioSection` from
-  `components/portfolio/studio-header.tsx`; home has the intro card + saved-portfolio cards; `/portfolio/new`
-  is a real 3-step wizard (profile → work & skills → theme & launch, per-step `trigger()` validation,
-  Enter advances). Dark actions use the `pine` button variant.
+- **Visual editor** (2026-10-27): document v3 = `design.pages.<page>` lists of section instances. Built-in sections
+  are template-drawn from shared content; library sections (`lib/portfolio/blocks.ts`) render through the template
+  `kit` so they inherit the theme. Never give a library section its own colours/fonts. Inline editing goes through
+  `<Editable>` + `EditorBridge` (absent on public pages). Editor state = Zustand `builder/store.ts`; every document
+  change goes through pure functions in `lib/portfolio/editing.ts` (undo/redo = snapshots). Editor selection UI uses
+  Tailwind `sky-*` (editor chrome only, never in templates).
+- **Portfolio Studio** (2026-10-27): 9 templates (DevCraft, StudioCanvas, GrowthLab, MotionFrame, Wordfolio,
+  Lensfolio, Dimension, ProAssist, AutomateX), one content model (`Portfolio = content + design`, v2) rendered by
+  `<PortfolioSite>`. Read `docs/portfolio-templates.md` before touching templates. Templates use `--pf-*` CSS vars,
+  `fs-N` font sizes and **container queries only**; the editor previews them in a scaled `DeviceFrame` at 1280/768/390.
+  Template/palette hex lives in `lib/portfolio/themes.ts` only. Demo items are `sample: true` and render a "Sample"
+  label until the user unticks it. Studio pages keep `StudioHeader`/`StudioSection`; gallery filters by profession
+  AND style. Portfolios are stored via `usePortfolios()` (localStorage, validated + v1-migrated on read). Contact
+  forms use `mailto:`. Publishing is intentionally not faked. Demo photos: CC0 StockSnap via Openverse
+  (`public/portfolio-demo/credits.json`); gallery thumbnails are screenshots in `public/portfolio-templates/`
+  (regenerate when a template's homepage changes).
 - Destructive actions use `ConfirmDialog` (`components/app/confirm-dialog.tsx`), never `confirm()`.
 - `src/app/(app)/error.tsx` (Next 16 API: `{ error, retry }`) and `src/app/not-found.tsx` exist.
 
@@ -200,6 +216,20 @@ Conventions:
 - ✅ 2026-10-25 Portfolio Studio restyled to the combined ref (home, themes, 3-step wizard, editor).
   Wizard flow tested end to end with Playwright; no overflow at 1440/390. `npm run build` can hit the
   default Node heap limit on this machine; `NODE_OPTIONS=--max-old-space-size=6144` fixes it.
+- ✅ 2026-10-27 Portfolio templates: 9 templates + shared engine, template gallery (profession × style filters),
+  full-page demos `/site/demo/<id>` (static), 3-step wizard (labelled sample content or blank), visual editor
+  (content/design/sections/publish tabs, live preview with page + device switching, autosave, JSON export/import),
+  draft preview `/site/draft/<id>`, admin `/admin/templates`. tsc/lint clean; every template home has no overflow at
+  1440/390; Studio flow tested end to end with Playwright. Sub-pages checked at desktop only; 1024/768/360 not yet
+  checked for every template. 2026-12-04: static demo templates use fixed built-in section IDs without reading
+  `Date.now()` or `Math.random()` during prerender.
+- ✅ 2026-10-27 Visual editor `/editor/<id>`: three panels (Pages/Sections/Elements/Media/Theme/Assets · canvas ·
+  properties), 29 section types with live themed previews, click/drag-to-add (dnd-kit), sortable sections, inline text
+  editing, columns of elements, section styles (background/space/variant), presets, colours, undo/redo, autosave,
+  versions, publish (Supabase `/p/<slug>` or local published version in demo mode), mobile bottom bar + sheets.
+  Spec flow (DevCraft → inline edit → FAQ preview → drag between Projects/Contact → edit FAQ → accent → reorder →
+  mobile → save → StudioCanvas → publish) passes in Playwright. Supabase publish path + migration
+  `20261027000000_portfolio_sites.sql` NOT tested against a real project.
 - ⚠️ All tools still use **demo logic + localStorage** (same as the prototype).
   Nothing is written to Supabase yet besides auth/profile.
 - ❌ No AI provider, no background jobs, no billing, no Sentry, no tests yet.
@@ -214,6 +244,13 @@ Conventions:
 - 2026-10-25 User chose the Lovable ref project as the UI source of truth; stack unchanged.
 - 2026-10-22 Users can't write AI outputs/billing/usage (RLS select-only); server writes.
 - 2026-10-22 Kept demo mode so the UI runs without Supabase credentials.
+- 2026-10-27 Editor: structured columns/elements only (no free absolute positioning) so mobile can't break.
+  Published site = a snapshot; the draft never changes it. Built-in sections are one per page; library ones repeat.
+- 2026-10-27 Portfolio templates are code (one file each), not admin data; admins control visibility/order/name.
+  Settings key `themes` replaced by `templates` (old saved theme settings are ignored). Old v1 portfolios are migrated
+  on read. Templates switch without content loss; design resets to the new template's defaults (undo in toast).
+- 2026-12-04 Static template demos use deterministic built-in section IDs; do not generate transient IDs that make
+  prerender depend on current time or randomness.
 - 2026-10-25 Super admin = env email list + `profiles.role`; single JSON settings row (not
   per-feature tables) so new admin-controlled areas need no migration. Manual plan grants
   are `subscriptions` rows with `provider = 'admin'`.
@@ -225,8 +262,10 @@ Conventions:
    (server-side); roadmap → `growth_roadmaps`/`roadmap_tasks`; experiments →
    `gig_metrics`/`experiments`; portfolios → `portfolio_projects`; thumbnails →
    `gig-images` bucket. Then delete matching keys from `lib/local-store.ts`.
+   Portfolios: store `Portfolio` JSON (validated with `portfolioSchema`) + uploads in Storage, then add the public
+   route `/p/[slug]/[[...path]]` (reuse `PortfolioSite`, `routes.ts`) and enable Publish in the editor.
 3. AI layer: `src/app/api/ai/*` route handlers → provider (Claude/OpenAI) with
    structured output validated by Zod; `ai_jobs` + `usage_events` metering;
    prompt-injection defence for pasted gig text.
 4. Background jobs (Inngest/Trigger.dev), quotas, billing webhooks (idempotent).
-5. Tests: RLS tests, Zod schema tests, Playwright for the three journeys; Sentry.
+5. Tests: RLS tests, Zod schema tests, Playwright for the three journeys and static portfolio demo prerendering; Sentry.

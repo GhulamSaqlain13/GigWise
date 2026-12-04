@@ -1,23 +1,18 @@
 import type { Metadata } from "next"
 import { StudioHeader } from "@/components/portfolio/studio-header"
-import { ThemeCard } from "@/components/portfolio/theme-card"
-import { toPortfolioTheme } from "@/lib/site/schema"
-import { getSiteSettings } from "@/lib/site/store"
+import { TemplateGallery } from "@/components/portfolio/template-gallery"
 
-export const metadata: Metadata = { title: "Portfolio themes" }
+export const metadata: Metadata = { title: "Portfolio templates" }
 
-export default async function ThemesPage() {
-  const { themes } = await getSiteSettings()
+export default function TemplatesPage() {
   return (
     <>
       <StudioHeader
-        eyebrow="Curated designs"
-        title="Choose a theme that feels like you."
-        description="Every theme is mobile-friendly, editable, and built to put your work first."
+        eyebrow="Template gallery"
+        title="Find a design that fits your work."
+        description="Browse by what you do or by the look you want. Preview each one as a real site, then make it yours."
       />
-      <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
-        {themes.filter((t) => !t.hidden).map((t) => <ThemeCard key={t.id} theme={toPortfolioTheme(t)} />)}
-      </div>
+      <TemplateGallery />
     </>
   )
 }

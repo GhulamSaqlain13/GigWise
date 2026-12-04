@@ -1,0 +1,632 @@
+[
+  {
+    "file": "/portfolio-demo/devcraft/portrait.webp",
+    "width": 900,
+    "height": 600,
+    "title": "Smiling Man",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/smiling-man-3LMPSCJQGQ",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/devcraft/code-laptop.webp",
+    "width": 960,
+    "height": 657,
+    "title": "Coding Business",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/coding-business-DZ1EFM9PIK",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/devcraft/phone-laptop.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Macbook Laptop",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/macbook-laptop-2UXCQG5Q7W",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/devcraft/laptop-ui.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Office Work",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/office-work-I9INCIK831",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/devcraft/screen-code.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Code Coding",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/code-coding-BKWZJHXR57",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/devcraft/desk-monitor.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Home Office",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/home-office-QUU0AQABSN",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/devcraft/phone-apps.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Apps Smartphone",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/apps-smartphone-XLCKX6HJKD",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/portrait.webp",
+    "width": 900,
+    "height": 1354,
+    "title": "Woman Happy",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/woman-happy-JPJIQMAJCF",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/posters.webp",
+    "width": 960,
+    "height": 756,
+    "title": "Art Posters",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/art-posters-8YEIP5GVCW",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/packaging-black.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Phone Cellphone",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/phone-cellphone-FAGBZK62M3",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/kraft-gift.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Gift Box",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/gift-box-PIHUS3UFDJ",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/cube-pattern.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Art Crafts",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/art-crafts-LVIR6MM6E4",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/pens-pastel.webp",
+    "width": 960,
+    "height": 636,
+    "title": "Colorful Art",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/colorful-art-MGRJ54FH8H",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/chair-pink.webp",
+    "width": 960,
+    "height": 1440,
+    "title": "Slipper Bag",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/slipper-bag-Z92K5IEHIG",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/sketchbook.webp",
+    "width": 960,
+    "height": 636,
+    "title": "Designer Logo",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/designer-logo-GW7VC9EJ0X",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/studiocanvas/pencils.webp",
+    "width": 960,
+    "height": 643,
+    "title": "Pencils Colors",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/pencils-colors-UYKW8TJK1Z",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/portrait.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Business Woman",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/business-woman-FPQIEQBMPA",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/dashboard.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Seo Computer",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/seo-computer-959IURDRGJ",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/social-phone.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Mobile Phone",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/mobile-phone-ONCJB6GHAY",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/chart-laptop.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Analytics Charts",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/analytics-charts-JVSII4KCCK",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/team.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Business People",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/business-people-DUXISHKTT3",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/coffee-chart.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Business Working",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/business-working-S3JE5YAMND",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/growthlab/market.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Fruits Market",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/fruits-market-66TNA0T1AA",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/portrait.webp",
+    "width": 960,
+    "height": 1086,
+    "title": "Woman Neon",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/woman-neon-FFVGSML6FS",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/camera-rig.webp",
+    "width": 960,
+    "height": 640,
+    "title": "People Man",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/people-man-PT8C3EOE19",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/crane.webp",
+    "width": 960,
+    "height": 1481,
+    "title": "People Man",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/people-man-NSV3ZCAJXT",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/podcast-mic.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Microphone Audio",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/microphone-audio-IQVHQYS3GL",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/vocal-booth.webp",
+    "width": 960,
+    "height": 1342,
+    "title": "Recording Studio",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/recording-studio-QAHLFKE8GR",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/concert.webp",
+    "width": 960,
+    "height": 636,
+    "title": "Band Musicians",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/band-musicians-F5CE4RRRRY",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/stage.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Concert Show",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/concert-show-4SRA1ZTKGU",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/videographer.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Videographer Cameraman",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/videographer-cameraman-OQT16Q7SG7",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/motionframe/voice-session.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Recording Studio",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/recording-studio-NJCWWNF3FM",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/portrait.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Woman Reading",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/woman-reading-VJM1ZWXLPY",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/typewriter.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Wood Typewriter",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/wood-typewriter-VV0697QWMS",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/open-book.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Book Reading",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/book-reading-J8Y2RBV4WF",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/journal.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Journal Notepad",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/journal-notepad-DPKNIIN5X3",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/newspapers.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Still Items",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/still-items-1MG9BCFGO6",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/bookshelf.webp",
+    "width": 960,
+    "height": 557,
+    "title": "Books Library",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/books-library-GTWPBBTRRN",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/wordfolio/laptop-book.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Books Reading",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/books-reading-DU0O1PCIMH",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/portrait.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Analog Camera",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/analog-camera-YCK0SQKB21",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/bw-portrait.webp",
+    "width": 960,
+    "height": 1200,
+    "title": "Classy Man",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/classy-man-XKAZLYB5NV",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/lake.webp",
+    "width": 960,
+    "height": 642,
+    "title": "Mountains Landscape",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/mountains-landscape-AMFPQPAV06",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/mountain-path.webp",
+    "width": 960,
+    "height": 540,
+    "title": "Mountain Landscape",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/mountain-landscape-DOD0XEZ0ST",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/couple-sunset.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Wedding Bride",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/wedding-bride-GI154PSYGF",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/wedding-hands.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Wedding Couple",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/wedding-couple-YJHZWANTEG",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/lace.webp",
+    "width": 960,
+    "height": 638,
+    "title": "Weddingdress Wedding",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/weddingdress-wedding-ZBXM9AFY1J",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/clouds.webp",
+    "width": 960,
+    "height": 643,
+    "title": "Mountains Landscape",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/mountains-landscape-52TDQG1GNL",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/night-sky.webp",
+    "width": 960,
+    "height": 636,
+    "title": "Mountain Landscape",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/mountain-landscape-NDFWDYOJIX",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/fashion.webp",
+    "width": 1600,
+    "height": 1066,
+    "title": "A fashion editorial. A close-up of a person wearing a modern black and beige outfit with oversized sleeves and transparent plastic arm coverings, standing next to a plant and lightly holding its branches.",
+    "source": "wordpress",
+    "url": "https://wordpress.org/photos/photo/78968adf05/",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/lensfolio/product-camera.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Canon Lens",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/canon-lens-Q9D2UKDVX3",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/portrait.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Businessman Thinking",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/businessman-thinking-TGG4JHNHB8",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/white-forms.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Modern Architecture",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/modern-architecture-NWN0VBXEV4",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/oculus.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Geometric Architecture",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/geometric-architecture-VX6JNK1WN8",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/suite.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Modern Room",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/modern-room-ORRHZ1VULX",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/lounge.webp",
+    "width": 960,
+    "height": 540,
+    "title": "Living Room",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/living-room-BI0P6D3WL9",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/reading-room.webp",
+    "width": 960,
+    "height": 622,
+    "title": "Piano Keyboard",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/piano-keyboard-41AG8AS7OG",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/facade.webp",
+    "width": 960,
+    "height": 1440,
+    "title": "Modern Architecture",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/modern-architecture-2NXVMGDETI",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/lattice.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Architecture Building",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/architecture-building-BW22ZJNZI3",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/dimension/still-life.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Minimal Office",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/minimal-office-CZWGWFXJYB",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/proassist/portrait.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Smiling Woman",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/smiling-woman-W6GFOSFAXA",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/proassist/meeting.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Business Meeting",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/business-meeting-SKBXLJOILI",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/proassist/desk.webp",
+    "width": 960,
+    "height": 638,
+    "title": "Macbook Laptop",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/macbook-laptop-F7OLW2SG0C",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/proassist/planning.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Whiteboard Post-Itnotes",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/whiteboard-post-itnotes-YR89OQFMT1",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/proassist/notebook.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Technology Computer",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/technology-computer-C9B37875B9",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/proassist/folders.webp",
+    "width": 960,
+    "height": 638,
+    "title": "Macbook Laptop",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/macbook-laptop-HHZ5NPNR1T",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/automatex/portrait.webp",
+    "width": 960,
+    "height": 1440,
+    "title": "Business Man",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/business-man-A92FDFKT0F",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/automatex/data-screen.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Code Coding",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/code-coding-BKWZJHXR57",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/automatex/signal.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Futuristic Data",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/futuristic-data-U4TACBBYTL",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/automatex/monitor.webp",
+    "width": 960,
+    "height": 720,
+    "title": "Market Graph",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/market-graph-5T50IEAQHE",
+    "license": "cc0"
+  },
+  {
+    "file": "/portfolio-demo/automatex/workstation.webp",
+    "width": 960,
+    "height": 640,
+    "title": "Home Office",
+    "source": "stocksnap",
+    "url": "https://stocksnap.io/photo/home-office-QUU0AQABSN",
+    "license": "cc0"
+  }
+]

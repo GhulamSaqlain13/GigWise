@@ -1,5 +1,6 @@
 import { z } from "zod"
-import { themes as builtInThemes, type PortfolioTheme } from "@/lib/portfolio/themes"
+import { templates as builtInTemplates } from "@/lib/portfolio/templates"
+import { TEMPLATE_IDS } from "@/lib/portfolio/types"
 
 // Everything a super admin can change, stored as one JSON document
 // (public.site_settings.data). Each top-level key is validated on its own so a
@@ -15,7 +16,6 @@ const href = z
   .refine((v) => v === "" || v.startsWith("/") || v.startsWith("#") || v.startsWith("https://"), {
     message: "Use a path like /signup, an anchor like #pricing, or an https:// link",
   })
-const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a 6-digit hex colour like #187a66")
 const id = z.string().regex(/^[a-z0-9-]{1,40}$/, "Use lowercase letters, numbers and dashes")
 
 // ---------------------------------------------------------------------------
@@ -150,46 +150,31 @@ export type ToolSettings = z.infer<typeof toolsSchema>
 export const ALWAYS_ON = ["/dashboard"]
 
 // ---------------------------------------------------------------------------
-// Portfolio themes
+// Portfolio templates (designs live in code; admins control visibility, order and copy)
 // ---------------------------------------------------------------------------
 
-export const themeSchema = z.object({
-  id,
+export const templateSettingSchema = z.object({
+  id: z.enum(TEMPLATE_IDS),
   name: required(40),
-  type: text(60),
-  role: text(40),
-  bg: hex,
-  paper: hex,
-  ink: hex,
-  accent: hex,
+  tagline: text(140),
   hidden: z.boolean(),
 })
 
-export const themesSchema = z
-  .array(themeSchema)
-  .min(1, "Keep at least one theme")
-  .max(30)
-  .refine((list) => list.some((t) => !t.hidden), "At least one theme must stay visible")
-  .refine((list) => new Set(list.map((t) => t.id)).size === list.length, "Theme ids must be unique")
+export const templatesSchema = z
+  .array(templateSettingSchema)
+  .min(1, "Keep at least one template")
+  .max(TEMPLATE_IDS.length)
+  .refine((list) => list.some((t) => !t.hidden), "At least one template must stay visible")
+  .refine((list) => new Set(list.map((t) => t.id)).size === list.length, "Each template can appear once")
 
-export type ThemeSetting = z.infer<typeof themeSchema>
+export type TemplateSetting = z.infer<typeof templateSettingSchema>
 
-export const defaultThemes: ThemeSetting[] = builtInThemes.map((t) => ({
-  ...t,
-  bg: expandHex(t.bg),
-  paper: expandHex(t.paper),
-  ink: expandHex(t.ink),
-  accent: expandHex(t.accent),
-  hidden: false,
-}))
+export const defaultTemplateSettings: TemplateSetting[] = builtInTemplates.map(({ id, name, tagline }) => ({ id, name, tagline, hidden: false }))
 
-/** Drop the admin-only fields. */
-export function toPortfolioTheme({ id, name, type, role, bg, paper, ink, accent }: ThemeSetting): PortfolioTheme {
-  return { id, name, type, role, bg, paper, ink, accent }
-}
-
-function expandHex(value: string) {
-  return /^#[0-9a-f]{3}$/i.test(value) ? `#${[...value.slice(1)].map((c) => c + c).join("")}` : value
+/** Saved list plus any templates added in code since it was saved (appended, visible). */
+export function withAllTemplates(saved: TemplateSetting[]): TemplateSetting[] {
+  const missing = defaultTemplateSettings.filter((d) => !saved.some((s) => s.id === d.id))
+  return [...saved, ...missing]
 }
 
 // ---------------------------------------------------------------------------
@@ -222,7 +207,7 @@ export const defaultAnnouncement: Announcement = {
 export type SiteSettings = {
   landing: LandingSettings
   tools: ToolSettings
-  themes: ThemeSetting[]
+  templates: TemplateSetting[]
   announcement: Announcement
 }
 
@@ -231,14 +216,14 @@ export type SiteSettingsKey = keyof SiteSettings
 export const settingsSchemas = {
   landing: landingSchema,
   tools: toolsSchema,
-  themes: themesSchema,
+  templates: templatesSchema,
   announcement: announcementSchema,
 } satisfies Record<SiteSettingsKey, z.ZodType>
 
 export const defaultSettings: SiteSettings = {
   landing: defaultLanding,
   tools: [],
-  themes: defaultThemes,
+  templates: defaultTemplateSettings,
   announcement: defaultAnnouncement,
 }
 
@@ -249,5 +234,5 @@ export function resolveSettings(raw: unknown): SiteSettings {
     const parsed = settingsSchemas[key].safeParse(source[key])
     return (parsed.success ? parsed.data : defaultSettings[key]) as SiteSettings[K]
   }
-  return { landing: pick("landing"), tools: pick("tools"), themes: pick("themes"), announcement: pick("announcement") }
+  return { landing: pick("landing"), tools: pick("tools"), templates: withAllTemplates(pick("templates")), announcement: pick("announcement") }
 }

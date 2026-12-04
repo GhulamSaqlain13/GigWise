@@ -84,14 +84,14 @@ export async function saveLanding(value: unknown) {
 export async function saveTools(value: unknown) {
   return saveKey("tools", value)
 }
-export async function saveThemes(value: unknown) {
-  return saveKey("themes", value)
+export async function saveTemplates(value: unknown) {
+  return saveKey("templates", value)
 }
 export async function saveAnnouncement(value: unknown) {
   return saveKey("announcement", value)
 }
 
-const keySchema = z.enum(["landing", "tools", "themes", "announcement"])
+const keySchema = z.enum(["landing", "tools", "templates", "announcement"])
 
 /** Drop a stored key so its built-in defaults apply again. */
 export async function resetSettings(key: unknown): Promise<ActionResult> {

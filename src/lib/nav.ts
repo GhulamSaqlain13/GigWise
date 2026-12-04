@@ -43,7 +43,7 @@ export const navSections: NavSection[] = [
     title: "Portfolio",
     items: [
       { href: "/portfolio", label: "Portfolio Websites", icon: LayoutTemplate },
-      { href: "/portfolio/themes", label: "Explore Themes", icon: Palette },
+      { href: "/portfolio/themes", label: "Explore Templates", icon: Palette },
       { href: "/portfolio/new", label: "Create Portfolio", icon: PlusSquare },
       { href: "/portfolio/editor", label: "Visual Editor", icon: Paintbrush },
     ],

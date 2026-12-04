@@ -2,7 +2,6 @@
 
 import { useCallback, useSyncExternalStore } from "react"
 import type { Audit, ExperimentSnapshot, GigDraft } from "@/lib/tools/types"
-import type { Portfolio } from "@/lib/portfolio/types"
 
 // DEMO PERSISTENCE ONLY. Mirrors the HTML prototype, which kept everything in
 // localStorage. Each store will move to Supabase (see CLAUDE.md → Roadmap):
@@ -13,7 +12,10 @@ const defaults = {
   audits: [] as Audit[],
   experiments: [] as ExperimentSnapshot[],
   tasks: [] as number[],
-  portfolios: [] as Portfolio[],
+  /** Raw; read through usePortfolios(), which validates and migrates. */
+  portfolios: [] as unknown[],
+  /** Raw; saved and published snapshots, read through useVersions(). */
+  portfolioVersions: [] as unknown[],
 }
 
 export type StoreKey = keyof typeof defaults

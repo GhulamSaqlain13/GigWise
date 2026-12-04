@@ -4,7 +4,8 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowRight, Check, Compass, FileCheck2, FlaskConical, Globe, Info, PenLine, Sparkles, type LucideIcon } from "lucide-react"
 import { useLocalStore } from "@/lib/local-store"
-import { useThemes } from "@/components/portfolio/themes-context"
+import { useTemplates } from "@/components/portfolio/templates-context"
+import { usePortfolios } from "@/components/portfolio/use-portfolios"
 import { DEFAULT_ROADMAP, ROADMAP_LINKS } from "@/lib/tools/demo-logic"
 import { cn } from "@/lib/utils"
 
@@ -52,8 +53,8 @@ export function OverviewColumns() {
   const [audits] = useLocalStore("audits")
   const [experiments] = useLocalStore("experiments")
   const [tasks] = useLocalStore("tasks")
-  const [portfolios] = useLocalStore("portfolios")
-  const { getTheme } = useThemes()
+  const { portfolios } = usePortfolios()
+  const { getTemplate } = useTemplates()
 
   const rows: Row[] = [
     ...drafts.map((d) => ({ key: `d-${d.createdAt}`, at: d.createdAt, title: d.title || "Untitled gig draft", detail: "Gig draft", icon: PenLine, href: "/gigs/new", status: "draft" as const })),
@@ -105,11 +106,11 @@ export function OverviewColumns() {
               ))}
               {portfolio && (
                 <ActivityRow
-                  href="/portfolio/editor"
+                  href={`/editor/${portfolio.id}`}
                   icon={Globe}
-                  title={portfolio.name}
-                  detail={`${getTheme(portfolio.theme).name} theme`}
-                  badge={<StatusBadge status={portfolio.published ? "published" : "draft"} />}
+                  title={portfolio.content.profile.name || "Untitled portfolio"}
+                  detail={`${getTemplate(portfolio.design.template).name} template`}
+                  badge={<StatusBadge status="draft" />}
                 />
               )}
             </div>
